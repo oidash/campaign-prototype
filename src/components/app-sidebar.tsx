@@ -70,8 +70,8 @@ function Inside() {
         )}
         {/* The fold button stands next to New campaign. When the sidebar is folded, there is no room beside it, so it moves above. */}
         <motion.div className="relative" initial={false} animate={{ paddingTop: folded ? 44 : 0, paddingRight: folded || isMobile ? 0 : 42 }} transition={reduce ? { duration: 0 } : SIDEBAR_MORPH_TRANSITION}>
-          <Button size="lg" variant="outline" aria-label="New campaign" className="w-full justify-start! gap-2.5! overflow-hidden rounded-[12px]! px-4!" onClick={() => open("campaign")}>
-            <PencilIcon className="shrink-0 text-muted-foreground" /> <Fades>New campaign</Fades>
+          <Button size="lg" aria-label="New campaign" className="w-full justify-start! gap-2.5! overflow-hidden rounded-[12px]! px-4!" onClick={() => open("campaign")}>
+            <PencilIcon className="shrink-0" /> <Fades>New campaign</Fades>
           </Button>
           {!isMobile && (
             <motion.span className="absolute" initial={false} animate={{ top: folded ? 0 : 2, right: folded ? 6 : 0 }} transition={reduce ? { duration: 0 } : SIDEBAR_MORPH_TRANSITION}>

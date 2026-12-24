@@ -133,7 +133,7 @@ export function Campaigns() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="title">Campaigns</h1>
         {!draft && (
-          <Button size="lg" onClick={() => go("campaign")}>
+          <Button size="lg" variant="outline" onClick={() => go("campaign")}>
             <PencilIcon /> New campaign
           </Button>
         )}
