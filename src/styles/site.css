@@ -1,0 +1,110 @@
+/* The rules of reactbits.dev, light theme. Values are taken from its own styles (variables.css, category.css, sidebar.css).
+
+   1. The page is white.
+   2. A block is a gray frame: #f5f5f6, corner 22, a hairline and a soft shadow, 6px inside. The title stands on the gray.
+   3. What you work with stands in the frame on a white well, corner 16 (22 minus 6).
+   4. A control is white on gray and gray on white. That is what --ctl and --field do.
+   5. The main action is black, everything else is quiet. Color is only in small badges. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --canvas: #fafafb;
+  --fg: #111113;
+  --fg-muted: #63636b;
+  --fg-subtle: #71717a;
+  --subtle: #f5f5f6;
+  --muted: #e9e9eb;
+  --track: #e7e7e9;
+  --track-strong: #d1d1d4;
+  --border: rgb(24 24 27 / 0.1);
+  --danger-text: #bd3232;
+  --success-text: #08794a;
+  --select: #85858e;
+  --select-soft: #f5f5f6;
+  --select-text: #111113;
+  --on-accent: #ffffff;
+  --grad-primary: linear-gradient(#111113, #111113);
+
+  --ghost: rgb(0 0 0 / 0.055);
+  --row-hover: rgb(24 24 27 / 0.035);
+  --menu-highlight: rgb(24 24 27 / 0.05);
+  --tool-track: rgb(24 24 27 / 0.045);
+  --shadow-panel: 0 1px 2px rgb(24 24 27 / 0.05), 0 5px 16px -6px rgb(24 24 27 / 0.11);
+  --shadow-frame: 0 0 0 1px rgb(24 24 27 / 0.075), var(--shadow-panel);
+  --shadow-control: 0 0 0 1px rgb(24 24 27 / 0.08), 0 1px 2px rgb(24 24 27 / 0.055);
+  --shadow-inset: inset 0 0 0 1px rgb(24 24 27 / 0.06);
+  --tool-raised-shadow: 0 0 0 1px rgb(24 24 27 / 0.09), 0 2px 3px rgb(24 24 27 / 0.08);
+  --menu-shadow: 0 0 0 1px rgb(24 24 27 / 0.07), 0 18px 44px -14px rgb(24 24 27 / 0.2), 0 6px 14px -8px rgb(24 24 27 / 0.1);
+}
+
+:root,
+.well {
+  --ctl: #f5f5f6;
+  --ctl-hover: #ececee;
+  --field: #f5f5f6;
+  --pill: #ffffff;
+  --pill-shadow: var(--tool-raised-shadow);
+}
+.frame,
+.gray {
+  --ctl: #ffffff;
+  --ctl-hover: #e9e9eb;
+  --field: #ffffff;
+  --pill: #f1f1f3;
+  --pill-shadow: var(--shadow-inset);
+}
+
+body {
+  letter-spacing: -0.01em;
+}
+.frame {
+  padding: 6px;
+  border-radius: 22px;
+  background: #f5f5f6;
+  box-shadow: var(--shadow-frame);
+}
+.well {
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--shadow-inset);
+}
+/* Windows: a bigger corner, a deeper shadow. */
+.dialog-frame {
+  border-radius: 24px;
+  box-shadow: var(--shadow-frame), 0 32px 80px -24px rgb(0 0 0 / 0.28);
+}
+.dialog-frame .well {
+  border-radius: 18px;
+}
+
+[data-slot="popover-content"],
+[data-slot="select-content"] {
+  padding: 5px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--menu-shadow);
+}
+
+/* The page under the pinned bar fades out, as under the site's header. */
+.fade-up::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(to top, #ffffff, rgb(255 255 255 / 0.88) 22%, rgb(255 255 255 / 0.5) 50%, rgb(255 255 255 / 0.12) 78%, transparent);
+}
+
+.title {
+  font-size: clamp(34px, 3.6vw, 46px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.042em;
+}

@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./uistacks-tokens.css";
+@import "./site.css";
+
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-brand: var(--brand);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* shadcn parts read the UI Stacks tokens */
+:root {
+  color-scheme: light;
+  --radius: 0.6875rem; /* 11px: buttons and fields of the site */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--raised);
+  --popover-foreground: var(--fg);
+  --primary: var(--fg);
+  --primary-foreground: var(--on-accent);
+  --brand: var(--select-text);
+  --secondary: var(--subtle);
+  --secondary-foreground: var(--fg);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--subtle);
+  --accent-foreground: var(--fg);
+  --destructive: var(--danger-text);
+  --input: var(--border);
+  --ring: var(--select);
+  --sidebar: var(--canvas);
+  --sidebar-foreground: var(--fg);
+  --sidebar-primary: var(--fg);
+  --sidebar-primary-foreground: var(--bg);
+  --sidebar-accent: rgb(24 24 27 / 0.035);
+  --sidebar-accent-foreground: var(--fg);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--select);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Email editor: merge tags look like badges */
+@layer components {
+  /* The small size of .deck-chip (36px, with a 24px badge). One look in the email, in the assistant and in templates. */
+  .tag {
+    @apply inline-flex h-[26px] cursor-grab items-center gap-1.5 rounded-lg pr-2 pl-[3px] align-middle text-[13px] leading-none font-medium tracking-[-0.01em] whitespace-nowrap text-foreground transition-colors outline-none focus-visible:ring-1 focus-visible:ring-[var(--select)];
+    background: var(--ctl);
+    box-shadow: var(--shadow-control);
+  }
+  .tag:hover {
+    background: var(--ctl-hover);
+  }
+  .tag .deck-badge,
+  .tag.ai::before {
+    @apply size-5 rounded-md;
+  }
+  .tag .deck-badge svg {
+    @apply size-3.5;
+  }
+  .tag.ai::before {
+    content: "✦";
+    background: linear-gradient(135deg, #2c3d5e 20%, #78accb 45%, #44598a 60%, #34476d) text, #fff;
+    color: transparent;
+  }
+  .deck-badge,
+  .tag.ai::before {
+    @apply inline-flex shrink-0 items-center justify-center text-[10px] font-semibold not-italic;
+  }
+  .deck-badge {
+    background: #fff;
+    color: #747b87;
+  }
+  .deck-badge,
+  .tag.ai::before {
+    box-shadow: inset 0 0 0 1px rgb(24 24 27 / 0.12);
+  }
+  .deck-badge.is-alert {
+    color: var(--danger-text);
+  }
+  .deck-badge svg :is(path, circle, ellipse, rect) { stroke-width: 1.9; }
+  /* Every column has its own muted color of the icon: the same in the menu, in the email and in the assistant. */
+  .deck-badge.is-tag { color: var(--tag-color, #9a766d); }
+  [data-c="1"] { --tag-color: #b0705c; }
+  [data-c="2"] { --tag-color: #a4688a; }
+  [data-c="3"] { --tag-color: #3f8a86; }
+  [data-c="4"] { --tag-color: #5b7cab; }
+  [data-c="5"] { --tag-color: #668c50; }
+  [data-c="6"] { --tag-color: #91785a; }
+  [data-c="7"] { --tag-color: #687690; }
+  [data-c="8"] { --tag-color: #85709f; }
+  :is(.deck-badge.is-ai, .ai-icon) svg :is(path, circle, ellipse, rect)[stroke] { stroke: url(#metal-ai); }
+  :is(.deck-badge.is-ai, .ai-icon) svg [fill="currentColor"] { fill: url(#metal-ai); }
+  :is(.deck-badge.is-ai, .ai-icon) svg :is(path, circle, ellipse, rect) { stroke-width: 2.3; }
+  /* The same plate without the moving metal. */
+  .still-plate {
+    background: radial-gradient(circle at 50% 50%, #fff 22%, rgb(255 255 255 / 0) 72%), linear-gradient(140deg, #dfe4ea, #a9b4c1 38%, #eef1f4 55%, #b7c1cc 78%, #dde2e8);
+    box-shadow: 0 0 0 1px rgb(24 24 27 / 0.08), inset 0 0 0 1px rgb(255 255 255 / 0.6);
+  }
+  /* A banner stands on its own between the blocks: the same cold metal as its icon, only much softer. */
+  .banner {
+    background: radial-gradient(70% 160% at 0% 0%, #dbe6f3, transparent 70%), radial-gradient(60% 150% at 100% 100%, #d5e2ef, transparent 70%), #f4f7fa;
+    box-shadow: inset 0 0 0 1px rgb(72 100 134 / 0.16);
+  }
+  .banner.is-done {
+    background: #fff;
+    box-shadow: var(--shadow-control);
+  }
+  /* Plans: the soft glow of the main plan and the line of the feature the person came for. */
+  #pricing {
+    --plan: #3d63d2;
+  }
+  .plan-best {
+    background: radial-gradient(90% 34% at 50% 100%, #b9ccfb, transparent), radial-gradient(60% 40% at 100% 0%, #e3ebfd, transparent), #f9fafd !important;
+  }
+  .plan-focus {
+    background: #dfe8fd !important;
+    box-shadow: 0 0 0 1px rgb(61 99 210 / 0.28);
+    animation: plan-focus 1.1s ease-out 0.25s 2 both;
+  }
+  @keyframes plan-focus {
+    50% { box-shadow: 0 0 0 5px rgb(61 99 210 / 0.2); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plan-focus { animation: none; }
+  }
+  /* Without WebGL the plate stays white with this thin line. */
+  .metal-plate {
+    border-radius: 11px;
+    box-shadow: 0 0 0 1px rgb(24 24 27 / 0.08);
+  }
+  .deck-chip {
+    @apply flex h-9 max-w-full cursor-pointer items-center gap-[7px] rounded-[11px] pr-2 pl-1.5 text-[13px] leading-none font-medium tracking-[-0.01em] transition-colors outline-none focus-visible:ring-1 focus-visible:ring-[var(--select)];
+    background: var(--ctl);
+    box-shadow: var(--shadow-control);
+  }
+  .deck-chip:hover {
+    background: var(--ctl-hover);
+  }
+  .ed {
+    @apply outline-none wrap-anywhere;
+  }
+  .ed:empty::before,
+  .ed[data-empty]::before,
+  .ask-field[data-empty]::before {
+    content: attr(data-ph);
+    @apply text-muted-foreground;
+  }
+  .letter p {
+    @apply mb-3;
+  }
+  .ed[data-empty]::before,
+  .ask-field[data-empty]::before {
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+  .letter ol {
+    @apply mb-3 list-decimal pl-6;
+  }
+  .letter a {
+    @apply text-brand underline underline-offset-2;
+  }
+  .letter blockquote {
+    @apply mb-3 border-l-2 border-track-strong pl-3;
+  }
+  .letter table {
+    @apply mb-3 w-full table-fixed border-collapse;
+  }
+  .letter td {
+    @apply h-9 border px-2 py-1;
+  }
+  .letter ul {
+    @apply mb-3 list-disc pl-6;
+  }
+  .letter mark {
+    @apply rounded-sm bg-[#e9e9eb] px-1 text-foreground;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The assistant: a gray frame inside the white well. The look of its work is set only here. */
+.ai-block {
+  background: #f5f5f6;
+  box-shadow: var(--shadow-inset);
+}
+.ai-block[aria-busy="true"] {
+  background: linear-gradient(100deg, #f5f5f6 30%, #e6defb 45%, #d6beff66 55%, #f5f5f6 70%) 0 0 / 300% 100%;
+  animation: ai-work 1.6s linear infinite;
+}
+@keyframes ai-work {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* The light under a bubble. It fades out at its edges, and stays short on the side of the thing the bubble is about, to keep that sharp. */
+.bubble-light {
+  --near: 7px;
+  position: absolute;
+  inset: calc(-1 * var(--near)) -24px -24px;
+  pointer-events: none;
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(6px);
+  mask: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent) intersect, linear-gradient(to bottom, transparent, #000 var(--near), #000 calc(100% - 20px), transparent);
+}
+[data-above] > .bubble-light {
+  inset: -24px -24px calc(-1 * var(--near));
+  mask: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent) intersect, linear-gradient(to top, transparent, #000 var(--near), #000 calc(100% - 20px), transparent);
+}
+
+/* Tips: the words a tip is about, and the tool that does the same. */
+::highlight(tip) {
+  background: #e6defb;
+}
+[data-hot] {
+  box-shadow: 0 0 0 2px rgb(154 118 109 / 0.55) !important;
+}
+/* What AI changed, next to what stays as it was. */
+.ai-changed {
+  @apply -mx-1.5 rounded-md bg-[#f1ecfd] px-1.5 py-0.5;
+}
