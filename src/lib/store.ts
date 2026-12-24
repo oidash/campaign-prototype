@@ -102,8 +102,7 @@ const fresh = () => ({
 export let S = fresh()
 
 // Which windows are open. Not part of the draft.
-export const W = { page: "campaign" as "campaign" | "campaigns" | "pricing", /** The campaign that is open in the list. */ open: 0, rec: false, /** Which way to add contacts is open first. */ recTab: "", /** The paid feature that brought the person to the plans. */ focus: "" as "" | FeatureKey, tpl: false, tplFor: -1, prev: false, /** The preview shows the list of all emails. */ prevAll: false, drive: false, send: false, save: false, rows: false, /** What goes on after the contacts are added in the window. */ recNext: null as null | (() => void), /** The contacts were opened from the preview, so the way back leads there. */ recBack: false, hint: null as Hint | null, hintSeen: false, typing: false, buy: "" as "" | FeatureKey, after: null as null | (() => void), /** Where the daily limit stands: next to Save, or at the top right. Only for comparing. */
-  limit: "bottom" as "bottom" | "top",
+export const W = { page: "campaign" as "campaign" | "campaigns" | "pricing", /** The campaign that is open in the list. */ open: 0, rec: false, /** Which way to add contacts is open first. */ recTab: "", /** The paid feature that brought the person to the plans. */ focus: "" as "" | FeatureKey, tpl: false, tplFor: -1, prev: false, /** The preview shows the list of all emails. */ prevAll: false, drive: false, send: false, save: false, rows: false, /** What goes on after the contacts are added in the window. */ recNext: null as null | (() => void), /** The contacts were opened from the preview, so the way back leads there. */ recBack: false, hint: null as Hint | null, hintSeen: false, typing: false, buy: "" as "" | FeatureKey, after: null as null | (() => void),
 }
 
 // The hint in the email stays until there is something in it, also when the cursor is already there.

@@ -95,14 +95,12 @@ export function SendBar() {
             </PopoverContent>
           </Popover>
         </div>
-        <span className={`text-[13px] text-muted-foreground max-sm:order-first sm:ml-1 ${W.limit === "bottom" ? "max-sm:w-[calc(100%-7.5rem)]" : "max-sm:w-full"}`}>{status}</span>
+        <span className="text-[13px] text-muted-foreground max-sm:order-first max-sm:w-[calc(100%-7.5rem)] sm:ml-1">{status}</span>
         <span className="ml-auto" />
         {/* On a phone the limit goes up to the line with the status. */}
-        {W.limit === "bottom" && (
-          <div className="max-sm:-order-1">
-            <LimitMeter up />
-          </div>
-        )}
+        <div className="max-sm:-order-1">
+          <LimitMeter up />
+        </div>
         <div ref={save} className="flex shrink-0 gap-px">
           <Button size="lg" variant="secondary" className="rounded-r-none!" data-t="save" aria-label="Save as draft" onClick={saveDraft}>
             <span>

@@ -6,8 +6,6 @@ import { AccountMenu } from "@/components/account-menu"
 import { AnimatedSidebar, AnimatedSidebarClose, AnimatedSidebarContent, AnimatedSidebarFooter, AnimatedSidebarGroup, AnimatedSidebarGroupContent, AnimatedSidebarGroupLabel, AnimatedSidebarHeader, AnimatedSidebarMenu, AnimatedSidebarMenuButton, AnimatedSidebarMenuItem, AnimatedSidebarTrigger } from "@/components/beui/animated-sidebar"
 import { useAnimatedSidebar, useAnimatedSidebarPanel } from "@/components/beui/animated-sidebar/context"
 import { LABEL_ENTER_TRANSITION, LABEL_EXIT_TRANSITION, SIDEBAR_MORPH_TRANSITION } from "@/components/beui/animated-sidebar/motion"
-import { LimitMeter } from "@/components/limit-meter"
-import { Choice } from "@/components/common"
 import { Button } from "@/components/ui/button"
 import { W, go, plans, useStore, win } from "@/lib/store"
 import { cn } from "@/lib/utils"
@@ -36,20 +34,12 @@ const trigger = "size-9 rounded-[11px] text-muted-foreground transition-colors h
 
 /** The page header of the site: the name on the left, quiet gray buttons on the right. */
 export function Navbar() {
-  useStore()
   const { isMobile } = useAnimatedSidebar()
   return (
     <div className="relative z-30 flex h-16 shrink-0 items-center gap-2 px-4 sm:px-6 xl:px-7">
       <span className="mr-auto flex items-center gap-2 text-[17px] font-medium tracking-[-0.03em]">
         <img src={logo} alt="" className="size-7" /> <span className="max-sm:hidden">Email Marketing</span>
       </span>
-      {/* Only for comparing the two places of the daily limit in this prototype. */}
-      {W.page === "campaign" && (
-        <>
-          <Choice label="Place of the daily limit" className="shrink-0 max-sm:[&_button]:px-2" value={W.limit} onChange={(limit) => win({ limit: limit as typeof W.limit })} items={[{ value: "bottom", label: "Version 1" }, { value: "top", label: "Version 2" }]} />
-          {W.limit === "top" && <LimitMeter />}
-        </>
-      )}
       {isMobile && (
         <AnimatedSidebarTrigger className={cn(trigger, "bg-(--ctl) shadow-[var(--shadow-control)] hover:bg-(--ctl-hover)")}>
           <PanelLeftIcon aria-hidden="true" className="size-4.5" />

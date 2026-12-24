@@ -15,6 +15,6 @@ The site is in `docs`: the prototype opens at the first address and the plans at
 - `src/components/assistant.tsx`: the AI block. It looks like Ghost Complete from reactbits.dev. `RowsDialog` is the full list of personal texts. What AI can do with a written text: `ENHANCE` in `src/lib/store.ts`. Tips over the email: `tip()` there and `src/components/tips.tsx`.
 - `src/styles/globals.css`: theme. The accent is set in one block near "Accent: #a8c7fa".
 - `src/components/toolbar.tsx`: text tools. `send-bar.tsx`: Send with schedule and autopilot. `src/lib/files.ts`: attachment rules.
-- `src/components/limit-meter.tsx`: the daily limit, Context Meter from reactbits.dev. Version 1 has it next to Save, Version 2 at the top right (`W.limit`).
+- `src/components/limit-meter.tsx`: the daily limit, Context Meter from reactbits.dev. It stands next to Save.
 - `src/components/mention-deck.tsx`, `src/components/limit-meter.tsx`, `src/components/warm-tooltip.tsx`, `src/styles/site.css`: from React Bits by David Haz, MIT + Commons Clause. https://github.com/DavidHDev/react-bits
 - `src/assets/geist-latin-wght-normal.woff2`: Geist, SIL Open Font License (`src/assets/OFL.txt`).
