@@ -91,6 +91,8 @@ const fresh = () => ({
   ...blank(),
   mine: [] as Template[],
   sent: 0,
+  /** How the person rated making this campaign. */
+  feedback: { stars: 0, comment: "", rated: false },
   /** Everything that was sent, the newest first. */
   past: remembered(),
   saved: false,

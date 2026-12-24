@@ -13,6 +13,7 @@ import { RecipientsField } from "@/components/recipients-field"
 import { Hint } from "@/components/hint"
 import { MetalPaint, MetalRing } from "@/components/metal"
 import { DriveDialog, MailFiles } from "@/components/files"
+import { Feedback } from "@/components/feedback"
 import { FeatureDialog } from "@/components/feature-dialog"
 import { Pricing } from "@/components/pricing"
 import { RecipientsDialog } from "@/components/recipients-dialog"
@@ -248,6 +249,7 @@ function Sent() {
           <Button size="lg" data-t="campaigns" className="mt-6" onClick={() => go("campaigns")}>
             View campaigns
           </Button>
+          <Feedback />
         </div>
       </div>
       <Card>
